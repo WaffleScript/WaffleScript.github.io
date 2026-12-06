@@ -87,3 +87,33 @@ const app=document.getElementById("app");const title=page.title+" | WaffleScript
 app.innerHTML='<header class="topbar"><nav class="nav"><a class="brand" href="/"><span class="brand-mark">🧇</span> WaffleScript</a><div class="navlinks">'+nav.map(n=>'<a href="'+n[0]+'" class="'+(path===n[0]?'active':'')+'">'+n[1]+'</a>').join('')+'<a class="make" href="/create">＋ Create</a><a href="/login">Log in</a></div></nav></header><div class="wrap"><div class="crumb">WaffleScript　›　'+page.title+'</div>'+(page.kind==="home"?"":'<div class="pagehead"><div><h1>'+page.icon+' '+page.title+'</h1><p>'+page.sub+'</p></div>'+(path==="/explore"?'<a class="btn" href="/create">＋ Make a project</a>':'')+'</div>')+(page.kind==="home"?"":'<div class="layout"><aside class="sidebar"><div class="side-title">Your creative space</div>'+side.map(s=>'<a class="side-link '+(path===s[0]?'active':'')+'" href="'+s[0]+'"><span>'+s[1]+'</span>'+s[2]+'</a>').join('')+'<div class="side-note">🍯 Keep creating. Every great project starts with an idea.</div></aside><main>'+content()+'</main></div>')+(page.kind==="home"?'<main>'+content()+'</main>':'')+'</div><footer class="footer"><div class="footer-inner"><div><b>🧇 WaffleScript</b><div>Make something fun.</div></div><div class="footer-links">'+link("/about","About")+link("/guidelines","Guidelines")+link("/help","Help")+link("/privacy","Privacy")+link("/terms","Terms")+link("/contact","Contact")+link("/changelog","Changelog")+link("/pages","All pages")+'</div><div>Still cooking with two developers. <a href="https://coff.ee/vixon" target="_blank" rel="noopener">Support us</a>.</div></div></footer>';
 const routeId=new URLSearchParams(location.search).get("id");if(routeId&&path==="/profile"){const profileName=document.querySelector(".feature h2");if(profileName)profileName.textContent=routeId;document.title=routeId+" | WaffleScript";}
 function filterProjects(){const q=(document.getElementById("projectSearch")?.value||"").toLowerCase();document.querySelectorAll("#projectGrid .project").forEach(el=>el.style.display=el.innerText.toLowerCase().includes(q)?"":"none")}
+
+
+// A single outline glides between navigation and tab choices.
+(function(){
+  const groups=[...document.querySelectorAll('.navlinks,.tabs')];
+  groups.forEach(group=>{
+    const choices=[...group.querySelectorAll(':scope > a, :scope > .tab')];
+    if(!choices.length)return;
+    const outline=document.createElement('span');
+    outline.className='button-glide-outline';
+    group.appendChild(outline);
+    const moveTo=el=>{
+      if(!el){outline.style.opacity='0';return;}
+      const a=el.getBoundingClientRect(),b=group.getBoundingClientRect();
+      outline.style.width=a.width+'px';outline.style.height=a.height+'px';
+      outline.style.transform='translate3d('+(a.left-b.left+group.scrollLeft)+'px,'+(a.top-b.top+group.scrollTop)+'px,0)';
+      outline.style.opacity='1';
+    };
+    const selected=()=>choices.find(el=>el.classList.contains('active'))||null;
+    choices.forEach(el=>{
+      el.addEventListener('pointerenter',()=>moveTo(el));
+      el.addEventListener('focus',()=>moveTo(el));
+      el.addEventListener('click',()=>moveTo(el));
+    });
+    group.addEventListener('pointerleave',()=>moveTo(selected()));
+    group.addEventListener('focusout',e=>{if(!group.contains(e.relatedTarget))moveTo(selected());});
+    window.addEventListener('resize',()=>moveTo(selected()));
+    moveTo(selected());
+  });
+})();
