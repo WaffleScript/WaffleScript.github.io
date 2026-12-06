@@ -98,7 +98,7 @@ footer { border-top: 2px solid var(--line); padding: 22px; color: var(--muted); 
 .sun { position:absolute; width:210px; height:210px; border-radius:50%; background:#f5c94c; right:5%; top:8%; opacity:.55; }
 .waffle { position:relative; display:grid; grid-template-columns:repeat(3,55px); gap:7px; padding:17px; border:4px solid #92551f; border-radius:15px; background:repeating-linear-gradient(0deg,transparent 0 19px,rgba(133,75,26,.22) 20px 22px), repeating-linear-gradient(90deg,#e9a94a 0 19px,#d88b32 20px 22px); box-shadow:8px 9px 0 rgba(89,55,23,.18); transform:rotate(-9deg); }
 .waffle span { display:grid; place-items:center; color:#a65d22; font-size:20px; }
-.doodle-note { position:absolute; bottom:18px; right:16px; font-weight:900; color:#8e5726; transform:rotate(-7deg); }
+.about-waffie{position:relative;z-index:1;width:min(72%,245px);height:auto;filter:drop-shadow(7px 8px 0 rgba(89,55,23,.18))}.doodle-note { position:absolute; bottom:18px; right:16px; font-weight:900; color:#8e5726; transform:rotate(-7deg); }
 .about-columns { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:34px; }
 .about-columns article { padding:22px; }
 .about-columns p { color:var(--muted); margin-bottom:0; }
@@ -125,10 +125,7 @@ footer { border-top: 2px solid var(--line); padding: 22px; color: var(--muted); 
       <p>It is a work in progress, built by a very small team that likes making things and probably drinks too much waffle-themed coffee.</p>
       <a class="button" href="/editor/">Open the editor ↗</a>
     </section>
-    <aside class="waffle-doodle" aria-label="Waffle illustration">
-      <div class="sun"></div><div class="waffle"><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
-      <div class="doodle-note">ideas go here →</div>
-    </aside>
+    <aside class="waffle-doodle" aria-label="Waffie mascot"><img class="about-waffie" data-waffie alt="Waffie, the WaffleScript mascot"><div class="doodle-note">Waffie says hi! →</div></aside>
   </div>
   <div class="notice"><strong>Quick heads-up:</strong> WaffleScript is still under heavy development and is currently being coded by two people. If you'd like to support the project, you can <a href="https://coff.ee/vixon" target="_blank" rel="noopener">buy us a coffee</a>.</div>
   <section class="about-columns">
@@ -140,5 +137,6 @@ footer { border-top: 2px solid var(--line); padding: 22px; color: var(--muted); 
 </main>
 
 <footer><div class="footer-inner"><span>WaffleScript — make something fun.</span><span>Still cooking. Still improving. 🧇</span></div></footer>
+<script src="/assets/waffie.js"></script>
 </body>
 </html>
