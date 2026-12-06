@@ -29,7 +29,27 @@ const P={
 "/downloads":{title:"Downloads",sub:"Find WaffleScript resources and desktop options.",icon:"⬇️",kind:"downloads"},
 "/report":{title:"Report a problem",sub:"Help us keep the community welcoming.",icon:"🚩",kind:"contact"},
 "/project":{title:"Project",sub:"A project page preview.",icon:"🎮",kind:"project"},
-"/studio":{title:"Studio",sub:"A studio page preview.",icon:"🏡",kind:"studio"}
+"/studio":{title:"Studio",sub:"A studio page preview.",icon:"🏡",kind:"studio"},
+"/tutorials":{title:"Tutorials",sub:"Learn block coding one small step at a time.",icon:"📚",kind:"ideas"},
+"/block-reference":{title:"Block reference",sub:"A guide to the blocks and what they do.",icon:"🧱",kind:"help"},
+"/extensions":{title:"Extensions",sub:"Explore extra tools and features for projects.",icon:"🧰",kind:"downloads"},
+"/assets":{title:"Sprite and sound library",sub:"Find things to use as inspiration for your creations.",icon:"🎭",kind:"downloads"},
+"/contests":{title:"Community contests",sub:"Friendly creative challenges and themes.",icon:"🏆",kind:"news"},
+"/events":{title:"Events",sub:"Community happenings and special activities.",icon:"🎈",kind:"news"},
+"/roadmap":{title:"Development roadmap",sub:"A look at what is planned for WaffleScript.",icon:"🗺️",kind:"news"},
+"/accessibility":{title:"Accessibility",sub:"Making WaffleScript easier for everyone to use.",icon:"♿",kind:"guidelines"},
+"/safety":{title:"Safety center",sub:"Tips for staying safe in a creative community.",icon:"🛡️",kind:"guidelines"},
+"/developers":{title:"Developer corner",sub:"Notes and resources for people building WaffleScript.",icon:"🛠️",kind:"credits"},
+"/parents":{title:"Parents and guardians",sub:"An overview of the project and community plans.",icon:"👪",kind:"faq"},
+"/teachers":{title:"For educators",sub:"Ideas for using block-based creativity in learning.",icon:"🍎",kind:"faq"},
+"/community":{title:"Community",sub:"Meet creators and find your place in WaffleScript.",icon:"🌻",kind:"community"},
+"/activity":{title:"Community activity",sub:"A stream of things happening around WaffleScript.",icon:"✨",kind:"private"},
+"/remix":{title:"Remix a project",sub:"Learn from a project and make it your own.",icon:"🔁",kind:"create"},
+"/featured":{title:"Featured creations",sub:"A showcase of fun projects from the community.",icon:"🌟",kind:"projects"},
+"/leaderboard":{title:"Community leaderboard",sub:"Celebrate creators and community milestones.",icon:"🏅",kind:"private"},
+"/suggestions":{title:"Suggestions",sub:"Ideas for making WaffleScript better.",icon:"💡",kind:"contact"},
+"/moderation":{title:"Moderation",sub:"How reports and community safety should work.",icon:"🛡️",kind:"guidelines"},
+"/updates":{title:"Updates",sub:"The latest notes from the WaffleScript kitchen.",icon:"📣",kind:"news"}
 };
 const path=location.pathname.replace(/\/+$/,"")||"/";const page=P[path]||P["/"];const link=(p,t)=>'<a href="'+p+'">'+t+'</a>';
 const nav=[["/","Home"],["/explore","Explore"],["/studios","Studios"],["/ideas","Ideas"],["/discuss","Discuss"],["/about","About"]];
