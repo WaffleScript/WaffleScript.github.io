@@ -117,3 +117,26 @@ function filterProjects(){const q=(document.getElementById("projectSearch")?.val
     moveTo(selected());
   });
 })();
+
+
+// Keep the entire site text-only: remove emoji from current and dynamically added UI text.
+(function removeSiteEmoji(){
+  const emojiPattern = /(?:\\p{Extended_Pictographic}(?:\\uFE0F|\\uFE0E)?(?:\\u200D\\p{Extended_Pictographic}(?:\\uFE0F|\\uFE0E)?)*)|(?:\\p{Regional_Indicator}{2})|(?:[#*0-9]\\uFE0F?\\u20E3)/gu;
+  const clean = value => value.replace(emojiPattern, "");
+  const visit = node => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const next = clean(node.nodeValue);
+      if (next !== node.nodeValue) node.nodeValue = next;
+    } else if (node.nodeType === Node.ELEMENT_NODE && !["SCRIPT","STYLE"].includes(node.tagName)) {
+      for (const child of [...node.childNodes]) visit(child);
+    }
+  };
+  visit(document.body);
+  document.title = clean(document.title);
+  new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === "characterData") visit(record.target);
+      for (const node of record.addedNodes) visit(node);
+    }
+  }).observe(document.body, {subtree:true, childList:true, characterData:true});
+})();
